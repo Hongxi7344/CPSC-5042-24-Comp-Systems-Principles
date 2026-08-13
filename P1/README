@@ -1,0 +1,40 @@
+README - Simple Shooting Game: Worms and Bullets
+
+OVERVIEW
+    This simple shooting game simulates an interactive environment where worms
+and bullets move and interact in their own threads within a terminal window.
+The game checks for collisions between the worms and bullets, rendering the game
+objects dynamically using threads. This project demonstrates the use of
+synchronization mechanisms like mutexes and barriers to manage concurrent
+operations effectively.
+
+GAME DESCRIPTION
+    In the game, multiple worms and bullets are initialized on a grid. Each worm
+and bullet moves according to its pre-set direction and speed. Bullets move
+straight, either up or down, while worms can move horizontally across the
+screen. The objective of the game is to avoid collisions; however, when a worm
+and a bullet do collide, both the worm and the bullet are destroyed.
+
+FEATURES
+1. Multithreading: Each worm and bullet operates in its own thread, allowing
+   simultaneous movements and actions.
+2. Collision Detection: The game checks for collisions between each worm and
+   bullet. A collision results in both the worm and bullet being removed from
+   the game.
+3. Dynamic Rendering: The game objects are rendered in real-time on a terminal
+   window. The screen updates continuously to reflect the positions of all
+   active worms and bullets.
+4. Synchronization: Utilizes mutexes to protect shared resources during
+   rendering and barriers to synchronize the timing of thread operations.
+
+SYSTEM REQUIREMENTS
+   C++20 compatible compiler
+   Support for multithreading (std::thread)
+   Terminal that supports basic rendering
+
+COMMAND TO TUN
+   unzip P1.zip
+   make
+   ./P1
+
+

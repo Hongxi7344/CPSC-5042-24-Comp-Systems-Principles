@@ -1,0 +1,38 @@
+
+This README provides documentation for running and understanding the Participant
+and Coordinator classes used in implementing a simple two-phase commit system
+for simulated banking transactions.
+
+System Overview
+The system consists of two main components:
+Coordinator: Manages the overall transaction process, ensuring all parties
+             either commit or abort the transaction to maintain consistency.
+Participant: Represents individual banks that either approve or deny
+             transactions based on their internal state (e.g., account balances).
+
+Files and Classes
+Participant.cpp: Contains the implementation for the Participant class that
+          handles individual participant logic in the two-phase commit protocol.
+Coordinator.cpp: Contains the Coordinator class implementation that manages the
+                    coordination of transactions between different participants.
+Makefile: Build configuration.
+
+Compilation and Running
+1.make
+2.Running the Participant:
+  Participant port accountsFile logFile
+3.Running the Coordinator:
+  Coordinator logFile amount from_host from_port from_account_id to_host to_port
+   to_account_id
+
+Sample path:
+./Participant 10107 ff_accounts.txt ff_log.txt
+
+./Participant 10034 gg_accounts.txt gg_log.txt
+
+./Coordinator log.txt 200.00 localhost 10107 0982838-88 localhost 10034 9910139001
+
+Requirements
+1. C++20 compiler (e.g., g++)
+2. Make utility
+3. POSIX-compliant operating system (e.g., Linux)
